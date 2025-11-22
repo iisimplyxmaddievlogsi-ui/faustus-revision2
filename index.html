@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Faustus Revision Hub</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#1a1a1a; color:#f2f2f2; }
+    header { background: linear-gradient(135deg,#7a0000,#300000); padding:60px 20px; text-align:center; }
+    header h1 { font-size:3rem; margin:0; }
+    section { padding:40px 20px; max-width:900px; margin:auto; }
+    .card-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:20px; }
+    .card { background:#2b2b2b; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.5); }
+    .card h3 { margin-top:0; color:#ff5050; }
+    .timeline { border-left:3px solid #ff5050; padding-left:20px; margin-left:10px; }
+    .timeline div { margin-bottom:20px; }
+    footer { background:#111; text-align:center; padding:20px; margin-top:40px; font-size:0.9rem; }
+    nav { background:#111; padding:15px; text-align:center; position:sticky; top:0; z-index:10; }
+    nav a { color:#ff5050; margin:0 15px; text-decoration:none; font-weight:bold; }
+    .fade-in { animation: fadeIn 1.5s ease; }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    button { cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#plot">Plot</a>
+    <a href="#characters">Characters</a>
+    <a href="#themes">Themes</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#exam-tips">Exam Tips</a>
+  </nav>
+
+  <header>
+    <h1>Unlock the Secrets of Dr Faustus</h1>
+    <p>A fun and interactive revision guide</p>
+  </header>
+
+  <section id="plot" class="fade-in">
+    <h2>📚 Quick Plot Summary</h2>
+    <div class="timeline">
+      <div><h3>Act 1</h3><p>Faustus grows bored with normal knowledge, summons Mephistopheles, and signs a pact with Lucifer.</p></div>
+      <div><h3>Act 2</h3><p>Faustus learns magic, struggles between Good and Evil Angels.</p></div>
+      <div><h3>Act 3</h3><p>Travels across Europe showing off powers.</p></div>
+      <div><h3>Act 4</h3><p>Performs for nobles and becomes famous.</p></div>
+      <div><h3>Act 5</h3><p>Regrets his choices and is dragged to Hell.</p></div>
+    </div>
+  </section>
+
+  <section id="characters" class="fade-in">
+    <h2>😈 Key Characters</h2>
+    <div class="card-grid">
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Dr_Faustus_-_Stage.jpg/300px-Dr_Faustus_-_Stage.jpg" alt="Faustus" style="width:100%; border-radius:8px;">
+        <p>Faustus — ambitious, tragic, tempted by knowledge.</p>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Mephistopheles_in_Faustus.jpg/300px-Mephistopheles_in_Faustus.jpg" alt="Mephistopheles" style="width:100%; border-radius:8px;">
+        <p>Mephistopheles — clever, cynical, warns Faustus yet serves him.</p>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Good_and_Evil_Angels.jpg/300px-Good_and_Evil_Angels.jpg" alt="Good & Evil Angels" style="width:100%; border-radius:8px;">
+        <p>Good & Evil Angels — personified inner conflict; choose redemption or sin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" class="fade-in">
+    <h2>🔥 Big Themes</h2>
+    <div class="card-grid">
+      <div class="card"><h3>Ambition</h3><p>Faustus’ desire for power drives the entire play.</p></div>
+      <div class="card"><h3>Religion</h3><p>Heaven, Hell, salvation, and sin are central to the story.</p></div>
+      <div class="card"><h3>Good vs Evil</h3><p>Shown through angels, devils, and Faustus’ own decisions.</p></div>
+      <div class="card"><h3>Consequences</h3><p>The tragedy comes from Faustus ignoring every warning.</p></div>
+    </div>
+  </section>
+
+  <section id="flashcards" class="fade-in">
+    <h2>🃏 Revision Flashcards</h2>
+    <div class="card-grid">
+      <div class="card"><strong>Q:</strong> Why does Faustus make the pact?<br><strong>A:</strong> He wants unlimited power.</div>
+      <div class="card"><strong>Q:</strong> What is Mephistopheles' warning?<br><strong>A:</strong> Hell is real and painful.</div>
+      <div class="card"><strong>Q:</strong> What theme is shown with the angels?<br><strong>A:</strong> Good vs Evil.</div>
+    </div>
+  </section>
+
+  <section id="quiz" class="fade-in">
+    <h2>🎮 Quiz: Battle Mephistopheles</h2>
+    <p>Answer correctly to defeat Mephistopheles. Get 3/4 to win!</p>
+    <div id="game" style="max-width:700px; margin:auto;">
+      <div id="question-box" style="background:#222; padding:20px; border-radius:10px;">
+        <p id="question">Question text</p>
+        <div id="choices"></div>
+      </div>
+      <div style="text-align:center; margin-top:15px;">
+        <button id="nextBtn" style="padding:10px 20px; border-radius:8px; background:#ff5050; color:#fff; border:none;">Start Quiz</button>
+      </div>
+      <p id="result" style="text-align:center; margin-top:15px;"></p>
+    </div>
+
+    <script>
+      const quiz=[{q:"What does Faustus trade his soul for?",a:["Wealth","Power and knowledge","Immortality","Fame"],correct:1},
+      {q:"Who warns Faustus about Hell?",a:["Wagner","Good Angel","Mephistopheles","Lucifer"],correct:1},
+      {q:"Which theme shows Faustus' inner fight?",a:["Comedy","Good vs Evil","Romance","Economics"],correct:1},
+      {q:"Finish the quote: 'His waxen wings did...'",a:["reach too far","melt away","fail him","soar forever"],correct:0}];
+      let index=0,score=0,started=false;
+      const questionEl=document.getElementById('question'), choicesEl=document.getElementById('choices'), nextBtn=document.getElementById('nextBtn'), resultEl=document.getElementById('result');
+
+      function showQuestion(i){
+        const item=quiz[i]; questionEl.textContent=item.q; choicesEl.innerHTML='';
+        item.a.forEach((choice,idx)=>{
+          const btn=document.createElement('button');
+          btn.textContent=choice; btn.style.display='block'; btn.style.width='100%'; btn.style.margin='8px 0'; btn.style.padding='8px'; btn.style.borderRadius='6px'; btn.style.border='none';
+          btn.onclick=()=>selectAnswer(idx,item.correct,btn);
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      function selectAnswer(selected,correct,btn){
+        const buttons=choicesEl.querySelectorAll('button');
+        buttons.forEach(b=>b.disabled=true);
+        if(selected===correct){score++; btn.style.background='#2ecc71'; btn.style.color='#000';}
+        else{btn.style.background='#e74c3c'; btn.style.color='#fff'; buttons[correct].style.outline='3px solid #2ecc71';}
+      }
+
+      nextBtn.addEventListener('click',()=>{
+        if(!started){started=true; index=0; score=0; nextBtn.textContent='Next'; resultEl.textContent=''; showQuestion(index); return;}
+        index++;
+        if(index<quiz.length){showQuestion(index);} else{endGame();}
+      });
+
+      function endGame(){
+        document.getElementById('game').scrollIntoView({behavior:'smooth'});
+        resultEl.innerHTML=`<strong>Your score: ${score}/${quiz.length}</strong><br>`+(score>=3?"You have defeated Mephistopheles!":"Mephistopheles wins... Try again!");
+        nextBtn.textContent='Retry'; started=false;
+      }
+
+      nextBtn.addEventListener('click',()=>{
+        if(!started && nextBtn.textContent==='Retry'){ index=0; score=0; showQuestion(index); started=true; nextBtn.textContent='Next'; resultEl.textContent=''; }
+      });
+    </script>
+  </section>
+
+  <section id="exam-tips" class="fade-in">
+    <h2>🎯 Exam Tips</h2>
+    <ul>
+      <li>Always link quotes to themes such as ambition, religion, and consequences.</li>
+      <li>Use context: Marlowe wrote during a time of strong religious beliefs.</li>
+      <li>Analyse Faustus’ tragic flaw—his pride and desire for power.</li>
+      <li>Compare Good and Evil Angels to Faustus’ inner conflict.</li>
+      <li>End paragraphs with how the audience would react.</li>
+    </ul>
+  </section>
+
+  <footer>Made for revision • "This is Hell, nor am I out of it"</footer>
+
+</body>
+</html>
